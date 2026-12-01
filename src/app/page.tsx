@@ -23,15 +23,38 @@ const LIFECYCLE = [
   },
   {
     title: "Authorize once",
-    body: "The sending institution’s authorization service checks the proof against current roots, revocation and the active policy. Only an allow decision consumes it, and only once; a replay fails.",
+    body: "The sending institution’s authorization service resolves encrypted per-tenant trust profiles and transfer sessions in PostgreSQL, checking the proof against N-of-M multi-operator roots, revocation and the active policy. Only an allow decision consumes it, and only once; a replay fails.",
   },
   {
     title: "Seal and send",
-    body: "The information the rules require is encrypted to the receiving institution’s published key and sent with the proof and a signed decision. An on-chain registry can mirror the receipt for anyone to inspect.",
+    body: "Required transfer details are HPKE v2 encrypted to the receiving institution’s published key and delivered with the proof and signed decision over signed HTTP TRP-v3, gRPC TRISA v3, or Ed25519-signed TAIP-10 presentations. An on-chain registry can mirror the receipt for anyone to inspect.",
   },
   {
     title: "Review later",
-    body: "An encrypted evidence bundle lets an independent reviewer re-check the decision offline, long after the proof itself has expired.",
+    body: "A database-enforced append-only (WORM) hash-chained audit ledger exports signed, SAR-redacted FATF supervision packs and encrypted evidence bundles that an independent reviewer can verify offline in pure Node/TypeScript long after the proof expires.",
+  },
+];
+
+const CAPABILITIES = [
+  {
+    tag: "Runtime",
+    title: "Dynamic multi-tenant state",
+    body: "Encrypted PostgreSQL trust profiles and per-transfer sessions compose with operator-pinned circuit artifacts, so tenants onboard and rotate policies without restarting the gateway.",
+  },
+  {
+    tag: "Interop",
+    title: "Bilateral Travel Rule rails",
+    body: "Signed peer-to-peer HTTP TRP-v3 with Ed25519 peer authentication and HPKE v2 decryption, gRPC TRISA v3 pilot-transfer-v3 envelopes with ConfirmAddress, and Ed25519 TAIP-10 presentations.",
+  },
+  {
+    tag: "Assurance",
+    title: "WORM audit, KMS & root quorum",
+    body: "Trigger-enforced append-only audit logs, BSA § 5318(g)(2) SAR-redacted supervisor exports, pluggable KMS/HSM envelope encryption, N-of-M root quorum disagreement halts, and signed custody webhooks.",
+  },
+  {
+    tag: "SDK & CLI",
+    title: "Pure-TypeScript offline verification",
+    body: "Verify pilot-transfer-v3 Groth16 proofs, signed TRP-v3 messages, and FATF supervisor evidence packs directly in Node.js (@clearproof/proof, clearproof verify-pack), or run a zero-setup two-VASP sandbox (clearproof sandbox).",
   },
 ];
 
@@ -59,7 +82,8 @@ const SETUP = `git clone ${REPO}.git
 cd clearproof
 npm exec --yes --package=npm@11.9.0 -- npm ci
 uv sync --frozen --extra dev --python 3.12
-npm run build`;
+npm run build
+node packages/cli/dist/index.js sandbox --out ./sandbox-out`;
 
 export default async function Home() {
   const catalogue = await loadProjectCatalogue();
@@ -79,6 +103,7 @@ export default async function Home() {
           </Link>
           <div className="flex flex-wrap gap-5 text-sm text-muted-foreground">
             <Link href="#how-it-works" className="hover:text-foreground">How it works</Link>
+            <Link href="#capabilities" className="hover:text-foreground">Capabilities</Link>
             <Link href={`${DOCS}/explainers`} className="hover:text-foreground">Explainers</Link>
             <Link href={`${DOCS}/docs/evaluate`} className="hover:text-foreground">Evaluate</Link>
             <Link href={DOCS} className="hover:text-foreground">Docs</Link>
@@ -144,6 +169,30 @@ export default async function Home() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <Separator />
+
+      <section id="capabilities" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
+        <div className="flex flex-wrap items-center gap-3">
+          <h2 className="text-3xl font-bold tracking-tight">Platform capabilities</h2>
+          <Badge variant="outline" className="border-white/15">Development pilot · main</Badge>
+        </div>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
+          Built for multi-tenant bilateral VASP testing, offline supervision review and zero-Python verification.
+          Circuits and contracts remain unaudited with development-only proving keys.
+        </p>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {CAPABILITIES.map((cap) => (
+            <Card key={cap.title} className="h-full border-white/10 bg-card/60 transition-colors hover:border-cyan-400/40">
+              <CardContent className="pt-6">
+                <p className="text-gradient font-mono text-xs font-semibold uppercase tracking-wider">{cap.tag}</p>
+                <h3 className="mt-2 text-lg font-semibold">{cap.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{cap.body}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </section>
 
       <Separator />
@@ -215,7 +264,8 @@ export default async function Home() {
               <code>{SETUP}</code>
             </pre>
             <p className="border-t border-white/10 px-5 py-3 text-xs text-muted-foreground">
-              Needs Node, Python 3.12 with uv, Circom 2.2.2 and PostgreSQL 18. Use synthetic data only.
+              The CLI sandbox and offline pack verifier need only Node.js. Full local proving adds Python 3.12 with uv,
+              Circom 2.2.2 and PostgreSQL 18. Use synthetic data only.
             </p>
           </div>
         </div>

@@ -11,6 +11,12 @@ test("homepage uses the publication source, works on mobile, and explains author
     "href", "https://docs.clearproof.world/explainers/published-example",
   );
   await expect(page.getByRole("link", { name: /Future synthetic article/ })).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Capabilities", exact: true })).toHaveAttribute(
+    "href", "#capabilities",
+  );
+  await expect(page.getByRole("heading", { name: "Platform capabilities" })).toBeVisible();
+  await expect(page.getByText(/Pure-TypeScript offline verification/)).toBeVisible();
+  await expect(page.getByText(/sandbox --out \.\/sandbox-out/)).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Evaluate", exact: true })).toHaveAttribute(
     "href", "https://docs.clearproof.world/docs/evaluate",
   );

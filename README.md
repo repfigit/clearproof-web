@@ -89,11 +89,7 @@ CI, not visitor-supplied patterns. The production-only audit does not establish
 that the entire development dependency tree is unaffected. Recheck upstream
 fixes rather than forcing an incompatible ESLint downgrade.
 
-ESLint remains on 9.39.4. The existing [ESLint 10 update](https://github.com/repfigit/clearproof-web/pull/15)
-fails `npm run lint` because the current React lint plugin calls the removed
-`getFilename` API. Its [CI log](https://github.com/repfigit/clearproof-web/actions/runs/37385040040/job/112016120225)
-records the failure. Upgrade after the Next.js lint configuration and its React
-plugin support ESLint 10; keep lint enabled in the meantime.
+ESLint 10 is enabled alongside `eslint-config-next` 16.4.6 (`npm run lint`).
 
 ## Hosting
 

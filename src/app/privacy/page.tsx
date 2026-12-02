@@ -70,12 +70,12 @@ export default function PrivacyPage() {
             <li>
               <strong className="text-foreground">Voluntary communications:</strong> If you open a GitHub issue, pull
               request, security advisory, or send an email to{" "}
-              <a href="mailto:privacy@clearproof.dev" className="text-cyan-300 underline underline-offset-4">
-                privacy@clearproof.dev
+              <a href="mailto:privacy@clearproof.world" className="text-cyan-300 underline underline-offset-4">
+                privacy@clearproof.world
               </a>{" "}
               or{" "}
-              <a href="mailto:security@clearproof.dev" className="text-cyan-300 underline underline-offset-4">
-                security@clearproof.dev
+              <a href="mailto:security@clearproof.world" className="text-cyan-300 underline underline-offset-4">
+                security@clearproof.world
               </a>
               , we process only the information you choose to send so we can respond.
             </li>
@@ -139,8 +139,8 @@ export default function PrivacyPage() {
           <p className="text-sm leading-relaxed text-muted-foreground">
             We retain voluntary privacy or security correspondence only as long as needed to resolve the request or
             maintain security records. To exercise GDPR/CCPA rights or ask a privacy question, email{" "}
-            <a href="mailto:privacy@clearproof.dev" className="text-cyan-300 underline underline-offset-4">
-              privacy@clearproof.dev
+            <a href="mailto:privacy@clearproof.world" className="text-cyan-300 underline underline-offset-4">
+              privacy@clearproof.world
             </a>{" "}
             (or report security vulnerabilities privately via{" "}
             <Link href={`${REPO}/security/advisories/new`} className="text-cyan-300 underline underline-offset-4">

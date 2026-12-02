@@ -110,8 +110,8 @@ export default function TermsPage() {
           <h2 className="text-2xl font-semibold tracking-tight">7. Contact</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Questions about these Terms or third-party attribution may be sent to{" "}
-            <a href="mailto:legal@clearproof.dev" className="text-cyan-300 underline underline-offset-4">
-              legal@clearproof.dev
+            <a href="mailto:legal@clearproof.world" className="text-cyan-300 underline underline-offset-4">
+              legal@clearproof.world
             </a>{" "}
             or raised in the{" "}
             <Link href={REPO} className="text-cyan-300 underline underline-offset-4">

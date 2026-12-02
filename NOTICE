@@ -1,0 +1,31 @@
+clearproof-web (clearproof.world)
+Copyright 2026 clearproof contributors
+
+This product is licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0).
+
+---
+
+Third-party assets, fonts, icons and runtime libraries:
+
+* Geist and Geist Mono fonts
+  Loaded via next/font/google and self-hosted at build time.
+  Copyright Vercel Inc., licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
+
+* Lucide icons (lucide-react)
+  Licensed under the ISC License.
+
+* Base UI (@base-ui/react)
+  Licensed under the MIT License.
+
+* Next.js, React and React DOM
+  Licensed under the MIT License.
+
+* caniuse-lite (transitive Next.js dependency)
+  Licensed under Creative Commons Attribution 4.0 International (CC-BY-4.0).
+
+* sharp / libvips optional prebuilt binaries (@img/sharp-*, transitive optional Next.js image dependency)
+  Licensed under Apache-2.0 and LGPL-3.0-or-later (dynamically linked optional image optimization).
+
+* Clearproof mark (public/logo.png, src/app/icon.png)
+  Original project artwork belonging to clearproof contributors (Apache-2.0).

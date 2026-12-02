@@ -33,7 +33,31 @@ test("homepage uses the publication source, works on mobile, and explains author
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
   expect(errors).toEqual([]);
   expect((await request.get("/robots.txt")).status()).toBe(200);
-  expect(await (await request.get("/sitemap.xml")).text()).toContain("https://www.clearproof.world");
+  const sitemapXml = await (await request.get("/sitemap.xml")).text();
+  expect(sitemapXml).toContain("https://www.clearproof.world");
+  expect(sitemapXml).toContain("https://www.clearproof.world/privacy");
+  expect(sitemapXml).toContain("https://www.clearproof.world/terms");
+  await expect(page.locator("footer").getByRole("link", { name: "Privacy", exact: true })).toHaveAttribute("href", "/privacy");
+  await expect(page.locator("footer").getByRole("link", { name: "Terms", exact: true })).toHaveAttribute("href", "/terms");
+});
+
+test("privacy policy and terms of use pages render cleanly without errors", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+
+  const privacyRes = await page.goto("/privacy");
+  expect(privacyRes?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1, name: "Privacy Policy" })).toBeVisible();
+  await expect(page.getByText(/do not sell personal information/i)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+
+  const termsRes = await page.goto("/terms");
+  expect(termsRes?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1, name: "Terms of Use" })).toBeVisible();
+  await expect(page.getByText(/AI-assisted development/i)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+
+  expect(errors).toEqual([]);
 });
 
 test("pointer hover and keyboard focus pause autoplay independently", async ({ page }) => {

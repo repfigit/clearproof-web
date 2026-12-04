@@ -1,20 +1,49 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { DOCS } from "@/lib/project-catalogue";
+import {
+  buildWebPageGraphJsonLd,
+  DEFAULT_OG_IMAGES,
+  DEFAULT_TWITTER_IMAGES,
+  SITE_URL,
+} from "@/lib/seo";
 
 const REPO = "https://github.com/repfigit/clearproof";
+const TERMS_DESCRIPTION =
+  "Terms governing clearproof.world, open-source Apache-2.0 boundaries, pre-audit pilot disclaimers, synthetic-data rules, and AI-assisted content disclosure.";
 
 export const metadata: Metadata = {
   title: "Terms of Use — clearproof",
-  description:
-    "Terms governing clearproof.world, open-source Apache-2.0 boundaries, pre-audit pilot disclaimers, synthetic-data rules, and AI-assisted content disclosure.",
+  description: TERMS_DESCRIPTION,
   alternates: { canonical: "/terms" },
+  openGraph: {
+    type: "website",
+    siteName: "clearproof",
+    title: "Terms of Use — clearproof",
+    description: TERMS_DESCRIPTION,
+    url: `${SITE_URL}/terms`,
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Use — clearproof",
+    description: TERMS_DESCRIPTION,
+    images: DEFAULT_TWITTER_IMAGES,
+  },
 };
 
 export default function TermsPage() {
   return (
     <main className="flex-1">
+      <JsonLd
+        data={buildWebPageGraphJsonLd({
+          path: "/terms",
+          name: "Terms of Use",
+          description: TERMS_DESCRIPTION,
+        })}
+      />
       <nav aria-label="Main navigation" className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-sm">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-6 py-4">
           <Link href="/" className="flex items-center gap-2 text-lg font-bold">

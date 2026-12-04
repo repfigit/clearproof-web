@@ -1,20 +1,49 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { DOCS } from "@/lib/project-catalogue";
+import {
+  buildWebPageGraphJsonLd,
+  DEFAULT_OG_IMAGES,
+  DEFAULT_TWITTER_IMAGES,
+  SITE_URL,
+} from "@/lib/seo";
 
 const REPO = "https://github.com/repfigit/clearproof";
+const PRIVACY_DESCRIPTION =
+  "How clearproof.world and docs.clearproof.world handle visitor data, cookies, cookieless analytics, GDPR/CCPA rights, and self-hosted software boundaries.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — clearproof",
-  description:
-    "How clearproof.world and docs.clearproof.world handle visitor data, cookies, cookieless analytics, GDPR/CCPA rights, and self-hosted software boundaries.",
+  description: PRIVACY_DESCRIPTION,
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    type: "website",
+    siteName: "clearproof",
+    title: "Privacy Policy — clearproof",
+    description: PRIVACY_DESCRIPTION,
+    url: `${SITE_URL}/privacy`,
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy — clearproof",
+    description: PRIVACY_DESCRIPTION,
+    images: DEFAULT_TWITTER_IMAGES,
+  },
 };
 
 export default function PrivacyPage() {
   return (
     <main className="flex-1">
+      <JsonLd
+        data={buildWebPageGraphJsonLd({
+          path: "/privacy",
+          name: "Privacy Policy",
+          description: PRIVACY_DESCRIPTION,
+        })}
+      />
       <nav aria-label="Main navigation" className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-sm">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-6 py-4">
           <Link href="/" className="flex items-center gap-2 text-lg font-bold">

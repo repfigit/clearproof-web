@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES, DOCS_SITE_URL, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,24 +14,31 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Open-source evidence for crypto transfers: a zero-knowledge proof shows a transfer passed specific checks, while the personal information the rules require is sealed for the one institution entitled to read it.";
+  "Open-source ZK evidence for crypto transfers: Groth16 proofs show checks passed while required personal data stays HPKE-sealed for the receiving institution.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.clearproof.world"),
+  metadataBase: new URL(SITE_URL),
   title: "clearproof: prove the checks passed, keep the data sealed",
   description,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": `${DOCS_SITE_URL}/feed.xml`,
+    },
+  },
   openGraph: {
-    title: "clearproof",
+    title: "clearproof: prove the checks passed, keep the data sealed",
     description,
-    url: "https://www.clearproof.world",
+    url: SITE_URL,
     siteName: "clearproof",
     type: "website",
+    images: DEFAULT_OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
-    title: "clearproof",
+    title: "clearproof: prove the checks passed, keep the data sealed",
     description,
+    images: DEFAULT_TWITTER_IMAGES,
   },
 };
 

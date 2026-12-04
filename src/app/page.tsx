@@ -2,9 +2,11 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { TransferSpecimen } from "@/components/transfer-specimen";
+import { JsonLd } from "@/components/json-ld";
 import Image from "next/image";
 import Link from "next/link";
 import { DOCS, loadProjectCatalogue } from "@/lib/project-catalogue";
+import { buildHomepageGraphJsonLd } from "@/lib/seo";
 
 const REPO = "https://github.com/repfigit/clearproof";
 
@@ -95,6 +97,7 @@ export default async function Home() {
   ] : [{ term: "Current status", detail: "The release catalogue is temporarily unavailable. Open the project status documentation for the latest verified release and development limits." }];
   return (
     <main className="flex-1">
+      <JsonLd data={buildHomepageGraphJsonLd()} />
       <nav aria-label="Main navigation" className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
           <Link href="/" className="flex items-center gap-2 text-lg font-bold">
@@ -104,6 +107,7 @@ export default async function Home() {
           <div className="flex flex-wrap gap-5 text-sm text-muted-foreground">
             <Link href="#how-it-works" className="hover:text-foreground">How it works</Link>
             <Link href="#capabilities" className="hover:text-foreground">Capabilities</Link>
+            <Link href={`${DOCS}/playground`} className="hover:text-foreground">Playground</Link>
             <Link href={`${DOCS}/explainers`} className="hover:text-foreground">Explainers</Link>
             <Link href={`${DOCS}/docs/evaluate`} className="hover:text-foreground">Evaluate</Link>
             <Link href={DOCS} className="hover:text-foreground">Docs</Link>
@@ -227,7 +231,7 @@ export default async function Home() {
               proofs.
             </p>
             <Link
-              href={`${DOCS}/docs/quickstart#quick-verification-example`}
+              href={`${DOCS}/docs/quickstart#legacy-demo-quick-verification-example`}
               className="mt-6 block text-sm font-medium text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
             >
               Start with the smaller verification example
@@ -329,6 +333,8 @@ export default async function Home() {
           <p className="text-sm text-muted-foreground">clearproof · Open source under Apache-2.0</p>
           <div className="flex flex-wrap gap-6 text-sm text-muted-foreground">
             <Link href={REPO} className="hover:text-foreground">GitHub</Link>
+            <Link href={`${DOCS}/playground`} className="hover:text-foreground">Playground</Link>
+            <Link href={`${DOCS}/updates`} className="hover:text-foreground">Updates</Link>
             <Link href={`${DOCS}/docs/evaluate`} className="hover:text-foreground">Evaluate</Link>
             <Link href={DOCS} className="hover:text-foreground">Docs</Link>
             <Link href={`${DOCS}/docs/contracts`} className="hover:text-foreground">Testnet contracts</Link>

@@ -22,6 +22,7 @@ function contentSecurityPolicy(): string {
 }
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   async headers() {
     return [
       {
@@ -36,6 +37,13 @@ const nextConfig: NextConfig = {
             value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
           },
         ],
+      },
+      {
+        // Keep non-canonical Vercel preview/default hosts crawlable so search engines
+        // observe noindex and drop duplicate *.vercel.app URLs from the index.
+        source: "/:path*",
+        has: [{ type: "host", value: "(.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
   },

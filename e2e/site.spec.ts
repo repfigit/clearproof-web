@@ -17,11 +17,14 @@ test("homepage uses the publication source, works on mobile, and explains author
   await expect(page.getByRole("heading", { name: "Platform capabilities" })).toBeVisible();
   await expect(page.getByText(/Pure-TypeScript offline verification/)).toBeVisible();
   await expect(page.getByText(/sandbox --out \.\/sandbox-out/)).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Playground", exact: true })).toHaveAttribute(
+    "href", "https://docs.clearproof.world/playground",
+  );
   await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Evaluate", exact: true })).toHaveAttribute(
     "href", "https://docs.clearproof.world/docs/evaluate",
   );
   await expect(page.getByRole("link", { name: "Start with the smaller verification example", exact: true })).toHaveAttribute(
-    "href", "https://docs.clearproof.world/docs/quickstart#quick-verification-example",
+    "href", "https://docs.clearproof.world/docs/quickstart#legacy-demo-quick-verification-example",
   );
   await expect(page.getByRole("link", { name: "Plan an evaluation and share feedback", exact: true })).toHaveAttribute(
     "href", "https://docs.clearproof.world/docs/evaluate",
@@ -33,6 +36,9 @@ test("homepage uses the publication source, works on mobile, and explains author
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
   expect(errors).toEqual([]);
   expect((await request.get("/robots.txt")).status()).toBe(200);
+  const ogImage = await request.get("/opengraph-image");
+  expect(ogImage.status()).toBe(200);
+  expect(ogImage.headers()["content-type"]).toContain("image/png");
   const sitemapXml = await (await request.get("/sitemap.xml")).text();
   expect(sitemapXml).toContain("https://www.clearproof.world");
   expect(sitemapXml).toContain("https://www.clearproof.world/privacy");

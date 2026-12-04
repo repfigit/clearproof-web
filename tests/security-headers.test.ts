@@ -45,4 +45,14 @@ describe("baseline security headers", () => {
     expect(headers["Content-Security-Policy"]).toContain("'unsafe-eval'");
     expect(headers["Content-Security-Policy"]).toContain("connect-src 'self' ws: wss:");
   });
+
+  it("emits X-Robots-Tag: noindex, nofollow on *.vercel.app hosts and disables X-Powered-By", async () => {
+    expect(nextConfig.poweredByHeader).toBe(false);
+    const rules = await nextConfig.headers?.();
+    const vercelRule = rules?.find(item =>
+      item.has?.some(cond => cond.type === "host" && String(cond.value).includes("vercel")),
+    );
+    expect(vercelRule).toBeDefined();
+    expect(vercelRule!.headers).toContainEqual({ key: "X-Robots-Tag", value: "noindex, nofollow" });
+  });
 });

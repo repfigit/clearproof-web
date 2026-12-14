@@ -130,16 +130,15 @@ export default async function Home() {
             <span className="text-gradient">Keep the data sealed.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-            clearproof is open-source infrastructure for crypto transfer evidence. A zero-knowledge proof shows a
-            transfer passed specific checks, and the personal details the rules require go, encrypted, only to the
-            institution entitled to read them.
+            Review why a crypto transfer passed specific checks without collecting another copy of personal data.
+            Verify the evidence with a zero-knowledge proof. The sender encrypts required personal details for the receiving institution.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
-              href={REPO}
+              href={`${DOCS}/docs/evaluate`}
               className="inline-flex h-11 items-center rounded-lg bg-gradient-to-r from-indigo-500 to-cyan-400 px-6 text-sm font-semibold text-white shadow-[0_0_28px_-6px_#6366f1] hover:brightness-110"
             >
-              Explore the source
+              Evaluate a synthetic transfer
             </Link>
             <Link href={`${DOCS}/explainers`} className="inline-flex h-11 items-center rounded-lg border border-white/15 bg-white/5 px-6 text-sm font-medium hover:bg-white/10">
               Read the explainers
@@ -231,7 +230,7 @@ export default async function Home() {
               proofs.
             </p>
             <Link
-              href={`${DOCS}/docs/quickstart#legacy-demo-quick-verification-example`}
+              href={`${DOCS}/docs/quickstart#node-only-offline-example`}
               className="mt-6 block text-sm font-medium text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
             >
               Start with the smaller verification example

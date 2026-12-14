@@ -23,8 +23,11 @@ test("homepage uses the publication source, works on mobile, and explains author
   await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Evaluate", exact: true })).toHaveAttribute(
     "href", "https://docs.clearproof.world/docs/evaluate",
   );
+  await expect(page.getByRole("link", { name: "Evaluate a synthetic transfer", exact: true })).toHaveAttribute(
+    "href", "https://docs.clearproof.world/docs/evaluate",
+  );
   await expect(page.getByRole("link", { name: "Start with the smaller verification example", exact: true })).toHaveAttribute(
-    "href", "https://docs.clearproof.world/docs/quickstart#legacy-demo-quick-verification-example",
+    "href", "https://docs.clearproof.world/docs/quickstart#node-only-offline-example",
   );
   await expect(page.getByRole("link", { name: "Plan an evaluation and share feedback", exact: true })).toHaveAttribute(
     "href", "https://docs.clearproof.world/docs/evaluate",

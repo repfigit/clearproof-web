@@ -79,7 +79,7 @@ local checks on pull requests and daily, and live checks daily.
 
 ## Dependency maintenance
 
-Dependabot checks npm and GitHub Actions weekly. Production audit results are a
+Dependabot checks npm and GitHub Actions monthly. Production audit results are a
 CI gate; inspect the full `npm audit` report as well. On October 6, 2026, the
 production audit reported zero advisories after updating Base UI to 1.8.0,
 Tailwind CSS and its PostCSS plugin to 4.3.3, and React types to 19.3.0. Five high-severity entries remain in
